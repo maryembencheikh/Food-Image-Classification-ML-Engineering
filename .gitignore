@@ -1,0 +1,14 @@
+
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+data/
+artifacts/
+mlruns/
+
+.env
+*.log
+.DS_Store
