@@ -16,4 +16,6 @@ COPY artifacts/ ./artifacts/
 
 EXPOSE 8000
 
-CMD ["uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# Render injects PORT at runtime; fall back to 8000 for local use.
+# "exec" makes uvicorn PID 1 so it receives SIGTERM and shuts down cleanly.
+CMD ["sh", "-c", "exec uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
