@@ -14,6 +14,10 @@ COPY api/ ./api/
 COPY src/ ./src/
 COPY artifacts/ ./artifacts/
 
+# Fail the build, not the first request, if the checkpoint is missing, corrupt
+# or still a Git LFS pointer.
+RUN python -c "from api.main import load_model; load_model()"
+
 EXPOSE 8000
 
 # Render injects PORT at runtime; fall back to 8000 for local use.
